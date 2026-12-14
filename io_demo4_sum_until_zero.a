@@ -1,0 +1,8 @@
+; Demo 4: keep reading integers until 0 is typed, then print the total
+start: MOVI R1 0       ; R1 = total
+loop: IO R0 IN         ; read next number (IN also leaves it in ALU_TMP)
+ JZ done               ; 0 typed -> stop
+ ADD R1 R0
+ JMP loop
+done: IO R1 OUT        ; print total
+ HALT

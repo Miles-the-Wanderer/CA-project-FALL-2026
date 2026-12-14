@@ -1,0 +1,12 @@
+; Demo 3: print "Hi!" then echo one typed character
+start: MOVI R0 72      ; 'H'
+ IO R0 OUTCH
+ MOVI R0 105           ; 'i'
+ IO R0 OUTCH
+ MOVI R0 33            ; '!'
+ IO R0 OUTCH
+ MOVI R0 10            ; newline
+ IO R0 OUTCH
+ IO R1 INCH            ; read one character
+ IO R1 OUTCH           ; echo it back
+ HALT
