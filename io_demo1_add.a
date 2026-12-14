@@ -1,0 +1,6 @@
+; Demo 1: read two integers, print their sum
+start: IO R0 IN        ; R0 = first number from console
+ IO R1 IN              ; R1 = second number
+ ADD R0 R1             ; R0 = R0 + R1
+ IO R0 OUT             ; print R0
+ HALT

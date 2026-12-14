@@ -1,0 +1,17 @@
+; Demo 2: read N, print 1+2+...+N using recursion (N = 0..255)
+main: IO R0 IN         ; R0 = N from console
+ MOVI R1 0             ; R1 = running result
+ MOVI R3 1             ; R3 = constant 1
+ CALL rec_sum
+ IO R1 OUT             ; print the result
+ HALT
+rec_sum: MOVI R2 0
+ SUB R0 R2             ; sets ALU_TMP from N
+ JZ base               ; N == 0 -> return
+ JN base               ; N < 0  -> return (guards bad input)
+ PUSH R0
+ SUB R0 R3
+ CALL rec_sum
+ POP R0
+ ADD R1 R0
+base: RET
